@@ -1,0 +1,347 @@
+# ServeRate Multi-File Version
+
+Below are the two separate files.
+
+## `customer.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServeRate - Customer</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 20px 10px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 8px auto 0;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .muted { color: var(--muted); }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    button {
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-top: 16px;
+    }
+    button:hover { background: var(--primary-dark); }
+    .secondary-btn { background: #111827; }
+    .secondary-btn:hover { background: #000000; }
+    .success-box {
+      background: #ecfdf5;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .server-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fbfdff;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-top: 8px;
+    }
+    .chat-messages {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .chat-bubble {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fafafa;
+    }
+    .chat-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chat-controls button {
+      width: auto;
+      min-width: 140px;
+      margin-top: 0;
+    }
+    .proximity-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 700px) {
+      .chat-controls { grid-template-columns: 1fr; }
+      .chat-controls button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ServeRate</h1>
+    <p>Customer app for rating servers, leaving comments, tipping directly, and joining the restaurant group chat.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Customer: Rate & Tip a Server</h2>
+      <p class="muted">Pick a server, leave a review, and send a tip right from the app.</p>
+
+      <label for="serverSelect">Choose Server</label>
+      <select id="serverSelect"></select>
+
+      <label for="ratingSelect">Rating</label>
+      <select id="ratingSelect">
+        <option value="5">5 Stars</option>
+        <option value="4">4 Stars</option>
+        <option value="3">3 Stars</option>
+        <option value="2">2 Stars</option>
+        <option value="1">1 Star</option>
+      </select>
+
+      <label for="tipInput">Tip Amount ($)</label>
+      <input id="tipInput" type="number" min="0" step="0.01" placeholder="Enter tip amount" />
+
+      <label for="commentInput">Review Comment</label>
+      <textarea id="commentInput" placeholder="Write something about your server experience..."></textarea>
+
+      <button id="submitReviewBtn">Submit Review + Tip</button>
+      <div id="submitMessage" class="success-box">Your review and tip were submitted.</div>
+
+      <div class="server-grid" id="serverGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Restaurant Proximity Group Chat</h2>
+      <p class="muted">This demo simulates a chat room that only guests inside the restaurant can join.</p>
+
+      <label for="nameInput">Display Name</label>
+      <input id="nameInput" type="text" placeholder="Enter your name" />
+
+      <div class="proximity-box" id="proximityStatus">
+        Proximity check not started. Click the button below to simulate joining the in-restaurant chat.
+      </div>
+
+      <button id="joinChatBtn" class="secondary-btn">Verify Proximity & Join Chat</button>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-controls">
+        <input id="chatInput" type="text" placeholder="Send a message to everyone in the restaurant..." />
+        <button id="sendChatBtn">Send Message</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const servers = [
+      { id: 1, name: 'Maria Lopez', section: 'Patio', reviews: [
+        { rating: 5, tip: 12.5, comment: 'Super friendly and very attentive.' },
+        { rating: 4, tip: 8, comment: 'Great service and quick refills.' }
+      ]},
+      { id: 2, name: 'James Carter', section: 'Main Dining', reviews: [
+        { rating: 5, tip: 15, comment: 'Excellent recommendations and great energy.' }
+      ]},
+      { id: 3, name: 'Ava Kim', section: 'Bar Area', reviews: [] }
+    ];
+
+    const chatMessages = [
+      { name: 'Host', text: 'Welcome to the restaurant group chat. Please be respectful.' }
+    ];
+
+    let canJoinChat = false;
+
+    const serverSelect = document.getElementById('serverSelect');
+    const serverGrid = document.getElementById('serverGrid');
+    const submitMessage = document.getElementById('submitMessage');
+    const chatMessagesEl = document.getElementById('chatMessages');
+    const proximityStatus = document.getElementById('proximityStatus');
+
+    function money(value) {
+      return `$${value.toFixed(2)}`;
+    }
+
+    function averageRating(reviews) {
+      if (!reviews.length) return 0;
+      return reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+    }
+
+    function totalServerTips(reviews) {
+      return reviews.reduce((sum, review) => sum + review.tip, 0);
+    }
+
+    function getServerById(id) {
+      return servers.find(server => server.id === Number(id));
+    }
+
+    function populateServerOptions() {
+      serverSelect.innerHTML = '';
+      servers.forEach(server => {
+        const option = document.createElement('option');
+        option.value = server.id;
+        option.textContent = `${server.name} — ${server.section}`;
+        serverSelect.appendChild(option);
+      });
+    }
+
+    function renderServerCards() {
+      serverGrid.innerHTML = '';
+      servers.forEach(server => {
+        const avg = averageRating(server.reviews);
+        const tips = totalServerTips(server.reviews);
+
+        const card = document.createElement('div');
+        card.className = 'server-card';
+        card.innerHTML = `
+          <h3>${server.name}</h3>
+          <div class="muted">Section: ${server.section}</div>
+          <div class="pill">${server.reviews.length} review(s)</div>
+          <p><strong>Avg Rating:</strong> ${server.reviews.length ? avg.toFixed(1) : 'No ratings yet'}</p>
+          <p><strong>Total Tips:</strong> ${money(tips)}</p>
+        `;
+        serverGrid.appendChild(card);
+      });
+    }
+
+    function submitReview() {
+      const server = getServerById(serverSelect.value);
+      const rating = Number(document.getElementById('ratingSelect').value);
+      const tip = Number(document.getElementById('tipInput').value || 0);
+      const comment = document.getElementById('commentInput').value.trim();
+
+      if (!server) return;
+
+      server.reviews.push({ rating, tip, comment });
+      document.getElementById('tipInput').value = '';
+      document.getElementById('commentInput').value = '';
+      submitMessage.style.display = 'block';
+      setTimeout(() => submitMessage.style.display = 'none', 2200);
+      renderServerCards();
+    }
+
+    function renderChat() {
+      chatMessagesEl.innerHTML = '';
+      chatMessages.forEach(message => {
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.innerHTML = `<strong>${message.name}:</strong> ${message.text}`;
+        chatMessagesEl.appendChild(bubble);
+      });
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    function joinChat() {
+      canJoinChat = true;
+      proximityStatus.textContent = 'Proximity verified. You are inside the restaurant and can now join the local group chat.';
+    }
+
+    function sendChatMessage() {
+      const name = document.getElementById('nameInput').value.trim() || 'Anonymous Guest';
+      const text = document.getElementById('chatInput').value.trim();
+
+      if (!canJoinChat) {
+        alert('You must verify proximity before joining the restaurant group chat.');
+        return;
+      }
+      if (!text) return;
+
+      chatMessages.push({ name, text });
+      document.getElementById('chatInput').value = '';
+      renderChat();
+    }
+
+    document.getElementById('submitReviewBtn').addEventListener('click', submitReview);
+    document.getElementById('joinChatBtn').addEventListener('click', joinChat);
+    document.getElementById('sendChatBtn').addEventListener('click', sendChatMessage);
+
+    populateServerOptions();
+    renderServerCards();
+    renderChat();
+  </script>
+</body>
+</html>
+```
+
