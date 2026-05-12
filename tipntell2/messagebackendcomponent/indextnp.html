@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Chat App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    .chat-container {
+      background: white;
+      width: 400px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #chat {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .message {
+      margin-bottom: 8px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <h2>Live Chat</h2>
+
+    <div id="chat"></div>
+
+    <input id="username" placeholder="Enter your name">
+    <input id="message" placeholder="Type a message">
+    <button id="send">Send</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzhTWqAvisvqx6M3DAR_PvKbiv_E8bWvk",
+      authDomain: "tipntell-621fb.firebaseapp.com",
+      projectId: "tipntell-621fb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const messagesRef = collection(db, "messages");
+
+    async function sendMessage(username, text) {
+      await addDoc(messagesRef, {
+        username: username,
+        text: text,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    const q = query(messagesRef, orderBy("createdAt"));
+
+    onSnapshot(q, (snapshot) => {
+      const chatBox = document.getElementById("chat");
+      chatBox.innerHTML = "";
+
+      snapshot.forEach((doc) => {
+        const msg = doc.data();
+
+        chatBox.innerHTML += `
+          <div class="message">
+            <strong>${msg.username}:</strong> ${msg.text}
+          </div>
+        `;
+      });
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    document.getElementById("send").addEventListener("click", () => {
+      const username = document.getElementById("username").value.trim();
+      const text = document.getElementById("message").value.trim();
+
+      if (username === "" || text === "") {
+        alert("Please enter your name and message.");
+        return;
+      }
+
+      sendMessage(username, text);
+      document.getElementById("message").value = "";
+    });
+  </script>
+
+</body>
+</html>
