@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TipNTell | Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff7ed, #fed7aa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+      background: #f97316;
+      color: #ffffff;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .choice-panel {
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .choice-panel h2 {
+      font-size: 1.8rem;
+      color: #111827;
+    }
+
+    .choice-panel p {
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .role-button {
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .customer-button {
+      background: #f97316;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.35);
+    }
+
+    .customer-button:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(249, 115, 22, 0.42);
+    }
+
+    .server-button {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 2px solid #fed7aa;
+    }
+
+    .server-button:hover {
+      background: #ffedd5;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(249, 115, 22, 0.18);
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .choice-panel {
+        padding: 36px 26px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="logo">TipNTell</div>
+      <h1>Tip directly. Review honestly. Support great service.</h1>
+      <p>
+        TipNTell helps customers show appreciation to servers and share feedback quickly,
+        while giving servers an easy way to connect with their earnings and reviews.
+      </p>
+    </section>
+
+    <section class="choice-panel">
+      <h2>Welcome to TipNTell</h2>
+      <p>Please choose how you want to continue.</p>
+
+      <div class="button-group">
+        <!-- Change href values to match your existing customer tip/review page and server page -->
+<a href="customer.html" class="role-button customer-button">I am a Customer</a>
+<a href="server.html" class="role-button server-button">I am a Server</a>
+      </div>
+
+      <p class="note">Customers can tip and leave reviews. Servers can view their profile, tips, and feedback.</p>
+    </section>
+  </main>
+</body>
+</html>
+
